@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Built For Amanda Bucci · AG1 Consulting</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0805;--bg-2:#110e0a;--surface:#1a160f;--surface-2:#221c12;--line:rgba(201,151,58,.15);--line-2:rgba(201,151,58,.3);--text:#f8f3e8;--muted:#a69885;--gold:#c9973a;--gold-2:#e2b96a;--gold-3:#f0d79a;--red:#c97a3a}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.65;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle,rgba(201,151,58,.025) 1px,transparent 1px);background-size:24px 24px;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;top:-30%;right:-10%;width:70%;height:80%;background:radial-gradient(circle,rgba(201,151,58,.07) 0%,transparent 60%);pointer-events:none;z-index:0}
+.container{max-width:1100px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.container-narrow{max-width:820px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+nav{padding:24px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(10,8,5,.94);backdrop-filter:blur(14px);z-index:100}
+.nav-inner{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:18px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-3) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:.18em;text-transform:uppercase}
+.nav-cta{padding:10px 22px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-2) 100%);color:#0a0805;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px}
+section{padding:80px 0}
+.hero{padding:100px 0 60px;text-align:center}
+.eyebrow{display:inline-block;padding:6px 16px;background:rgba(201,151,58,.1);border:1px solid rgba(201,151,58,.3);border-radius:24px;font-size:12px;font-weight:600;color:var(--gold-2);letter-spacing:.2em;text-transform:uppercase;margin-bottom:28px}
+h1{font-size:clamp(40px,5.6vw,64px);font-weight:800;line-height:1.06;letter-spacing:-.03em;margin-bottom:24px}
+h1 em{font-style:normal;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-3) 50%,var(--gold-2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+h2{font-size:clamp(28px,3.8vw,40px);font-weight:700;line-height:1.15;letter-spacing:-.02em;margin-bottom:16px}
+.section-sub{color:var(--muted);font-size:18px;margin-bottom:48px;max-width:680px}
+h3{font-size:22px;font-weight:700;color:var(--text);margin-bottom:10px}
+h4{font-size:14px;color:var(--gold-2);text-transform:uppercase;letter-spacing:.14em;margin:24px 0 12px;font-weight:700}
+p{color:var(--muted);font-size:17px;max-width:680px}
+.hero p{font-size:19px;margin:0 auto 40px;color:var(--muted)}
+.meta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px;padding:32px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta-item{text-align:center}
+.meta-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;margin-bottom:10px}
+.meta-value{font-size:20px;color:var(--text);font-weight:700;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-3) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.prose p{margin-bottom:18px;font-size:17px}
+.prose p:last-child{margin-bottom:0}
+.prose strong{color:var(--text);font-weight:600}
+.prose blockquote{margin:24px 0;padding:20px 26px;background:rgba(201,151,58,.06);border-left:3px solid var(--gold);border-radius:0 10px 10px 0;font-size:18px;color:var(--text);font-style:italic;line-height:1.55}
+.prose blockquote .quote-attr{display:block;margin-top:10px;font-size:13px;color:var(--gold-2);font-style:normal;letter-spacing:.05em}
+.signature{margin-top:32px;font-size:15px;color:var(--gold-2);font-style:italic}
+.gap-grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:8px}
+.gap-card{background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line);border-radius:14px;padding:32px;transition:.3s}
+.gap-card:hover{border-color:var(--line-2)}
+.gap-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:4px 10px;border-radius:4px;margin-bottom:14px}
+.gap-tag.critical{background:rgba(201,122,58,.15);color:var(--red);border:1px solid rgba(201,122,58,.3)}
+.gap-tag.high{background:rgba(201,151,58,.12);color:var(--gold-2);border:1px solid rgba(201,151,58,.3)}
+.gap-card h3{margin-bottom:14px}
+.gap-card p{font-size:16px;margin-bottom:14px}
+.gap-card .fix{padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+.gap-card .fix strong{color:var(--gold-2);text-transform:uppercase;letter-spacing:.1em;font-size:12px;display:block;margin-bottom:6px}
+.market-table{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.market-row{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:24px 28px;background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line);border-radius:12px;align-items:start}
+.market-name{font-weight:700;color:var(--text);font-size:17px}
+.market-price{font-size:13px;color:var(--gold-2);margin-top:4px;letter-spacing:.05em}
+.market-note{font-size:15px;color:var(--muted);line-height:1.6}
+.market-callout{margin-top:24px;padding:24px 28px;background:rgba(201,151,58,.06);border:1px solid var(--line-2);border-radius:12px;font-size:16px;color:var(--text)}
+.market-callout strong{color:var(--gold-2)}
+.phase-block{display:grid;grid-template-columns:120px 1fr;gap:32px;padding:36px 0;border-bottom:1px solid var(--line)}
+.phase-block:last-child{border-bottom:0}
+.phase-num{font-family:monospace;font-size:14px;color:var(--gold-2);letter-spacing:.15em;font-weight:700}
+.phase-num .month{display:block;color:var(--muted);font-size:11px;margin-top:6px;letter-spacing:.1em}
+.phase-content h3{margin-bottom:14px;font-size:24px}
+.phase-content ul{list-style:none;padding:0;margin:14px 0}
+.phase-content li{padding:6px 0 6px 22px;position:relative;color:var(--muted);font-size:16px}
+.phase-content li::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;position:absolute;left:0;top:14px}
+.phase-content .rev-line{margin-top:18px;padding:14px 18px;background:rgba(201,151,58,.06);border-left:2px solid var(--gold);border-radius:0 8px 8px 0;font-size:15px;color:var(--text)}
+.phase-content .rev-line strong{color:var(--gold-2);text-transform:uppercase;letter-spacing:.1em;font-size:11px;display:block;margin-bottom:4px;font-weight:700}
+.rev-table{margin-top:8px;background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line-2);border-radius:14px;padding:32px;overflow:hidden}
+.rev-row{display:grid;grid-template-columns:1fr auto;gap:32px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rev-row:last-of-type{border-bottom:0}
+.rev-stream{color:var(--muted);font-size:16px}
+.rev-stream strong{color:var(--text);font-weight:600;display:block;margin-bottom:2px}
+.rev-amount{font-size:22px;font-weight:700;color:var(--gold-2);font-family:monospace;white-space:nowrap}
+.rev-total{margin-top:18px;padding-top:24px;border-top:2px solid var(--line-2);display:grid;grid-template-columns:1fr auto;gap:32px;align-items:baseline}
+.rev-total-label{font-size:14px;color:var(--gold-2);text-transform:uppercase;letter-spacing:.15em;font-weight:700}
+.rev-total-amount{font-size:32px;font-weight:800;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-3) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:monospace;white-space:nowrap}
+.rev-note{margin-top:24px;padding:20px 24px;background:rgba(201,151,58,.06);border:1px solid var(--line);border-radius:10px;font-size:15px;color:var(--text)}
+.rev-note strong{color:var(--gold-2)}
+.rev-caveat{margin-top:14px;padding:14px 18px;border:1px dashed var(--line-2);border-radius:8px;font-size:13px;color:var(--muted);font-family:'Inter',sans-serif}
+.rev-caveat strong{color:var(--gold-2);text-transform:uppercase;letter-spacing:.12em;font-size:11px;display:block;margin-bottom:4px}
+.proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px}
+.proof-card{padding:36px;background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line);border-radius:14px}
+.proof-card h3{font-size:20px;margin-bottom:6px}
+.proof-card .role{font-size:12px;color:var(--gold-2);letter-spacing:.15em;text-transform:uppercase;margin-bottom:18px;font-weight:700}
+.proof-card p{font-size:15px;line-height:1.7}
+.offer-block{padding:48px;background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line-2);border-radius:18px}
+.offer-block h3{font-size:24px;margin-bottom:8px}
+.offer-block .scope-intro{color:var(--muted);font-size:16px;margin-bottom:28px}
+.scope-list{list-style:none;padding:0;margin:0}
+.scope-list li{padding:14px 0 14px 36px;position:relative;color:var(--text);font-size:16px;border-bottom:1px solid var(--line)}
+.scope-list li:last-child{border-bottom:0}
+.scope-list li::before{content:'';width:18px;height:18px;border:1.5px solid var(--gold);border-radius:50%;position:absolute;left:0;top:18px;background:rgba(201,151,58,.08)}
+.scope-list li::after{content:'';width:6px;height:10px;border-right:2px solid var(--gold-2);border-bottom:2px solid var(--gold-2);transform:rotate(45deg);position:absolute;left:6px;top:20px}
+.offer-block .price-note{margin-top:32px;padding-top:28px;border-top:1px solid var(--line-2);font-size:15px;color:var(--gold-2);text-align:center}
+.faq-item{border-bottom:1px solid var(--line);padding:0}
+.faq-q{padding:24px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:18px;font-weight:600;color:var(--text);transition:.2s}
+.faq-q:hover{color:var(--gold-2)}
+.faq-toggle{width:24px;height:24px;border-radius:50%;border:1px solid var(--line-2);position:relative;flex-shrink:0;transition:.3s}
+.faq-toggle::before,.faq-toggle::after{content:'';position:absolute;background:var(--gold-2);top:50%;left:50%;transition:.3s}
+.faq-toggle::before{width:10px;height:1.5px;transform:translate(-50%,-50%)}
+.faq-toggle::after{width:1.5px;height:10px;transform:translate(-50%,-50%)}
+.faq-item.open .faq-toggle::after{opacity:0}
+.faq-a{max-height:0;overflow:hidden;transition:.4s}
+.faq-item.open .faq-a{max-height:600px;padding-bottom:24px}
+.faq-a p{font-size:16px;color:var(--muted);max-width:none}
+.cta-section{background:linear-gradient(135deg,rgba(201,151,58,.1) 0%,rgba(226,185,106,.04) 100%);border:1px solid rgba(201,151,58,.3);border-radius:24px;padding:80px 60px;text-align:center;margin:40px 0 60px}
+.cta-section h2{max-width:620px;margin:0 auto 20px}
+.cta-section p{margin:0 auto 36px;max-width:560px;font-size:17px}
+.cta-primary{display:inline-block;padding:20px 44px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-2) 100%);color:#0a0805;text-decoration:none;border-radius:12px;font-weight:700;font-size:16px;box-shadow:0 12px 40px rgba(201,151,58,.3);transition:.2s}
+.cta-primary:hover{transform:translateY(-2px)}
+.cta-sign{margin-top:28px;font-size:14px;color:var(--gold-2);font-style:italic}
+.hero-cta-row{margin-top:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta-outline{display:inline-block;padding:18px 36px;background:transparent;color:var(--gold-2);text-decoration:none;border:1px solid var(--line-2);border-radius:12px;font-weight:600;font-size:15px;transition:.2s}
+.cta-outline:hover{border-color:var(--gold-2)}
+.footer{padding:48px 0;border-top:1px solid var(--line);text-align:center}
+.footer p{margin:0 auto;font-size:13px;color:var(--muted);letter-spacing:.05em}
+@media(max-width:768px){
+.meta-grid{grid-template-columns:1fr}
+.cta-section{padding:50px 24px}
+.market-row{grid-template-columns:1fr;gap:8px}
+.phase-block{grid-template-columns:1fr;gap:8px}
+.proof-grid{grid-template-columns:1fr}
+.offer-block{padding:32px 24px}
+section{padding:60px 0}
+}
+.moat-callout{margin-top:32px;padding:32px 36px;background:linear-gradient(135deg,rgba(201,151,58,.08) 0%,rgba(226,185,106,.03) 100%);border:1px solid var(--line-2);border-radius:14px}
+.moat-eyebrow{font-size:11px;color:var(--gold-2);text-transform:uppercase;letter-spacing:.18em;font-weight:700;margin-bottom:12px}
+.moat-callout p{font-size:18px;color:var(--text);margin:0;max-width:none;line-height:1.6}
+.moat-callout p strong{color:var(--gold-2)}
+.contrast-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px}
+.contrast-card{padding:36px;background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line);border-radius:14px}
+.contrast-card.current{opacity:.7}
+.contrast-card.future{border-color:var(--line-2);background:linear-gradient(180deg,rgba(201,151,58,.06) 0%,var(--bg-2) 100%)}
+.contrast-tag{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:4px 10px;border-radius:4px;margin-bottom:14px;display:inline-block}
+.contrast-card.current .contrast-tag{background:rgba(166,152,133,.15);color:var(--muted);border:1px solid rgba(166,152,133,.3)}
+.contrast-card.future .contrast-tag{background:rgba(201,151,58,.15);color:var(--gold-2);border:1px solid rgba(201,151,58,.3)}
+.contrast-card h3{margin-bottom:18px;font-size:20px}
+.contrast-card ul{list-style:none;padding:0;margin:0}
+.contrast-card li{padding:8px 0 8px 22px;position:relative;color:var(--muted);font-size:15px;line-height:1.6}
+.contrast-card.current li::before{content:'';width:6px;height:6px;background:var(--muted);border-radius:50%;position:absolute;left:0;top:14px;opacity:.5}
+.contrast-card.future li::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;position:absolute;left:0;top:14px}
+.premium-table{margin-top:24px;border-color:var(--line-2)!important;background:linear-gradient(180deg,rgba(201,151,58,.04) 0%,var(--bg-2) 100%)!important}
+.premium-eyebrow{display:inline-block;padding:5px 14px;background:rgba(201,151,58,.15);border:1px solid var(--line-2);border-radius:24px;font-size:11px;font-weight:700;color:var(--gold-2);letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px}
+.asset-table{background:linear-gradient(180deg,var(--surface) 0%,var(--bg-2) 100%);border:1px solid var(--line);border-radius:14px;padding:8px 32px;margin-top:8px}
+.asset-row{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.asset-row:last-child{border-bottom:0}
+.asset-row.asset-header{padding:24px 0 18px}
+.asset-col-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;font-weight:700}
+.asset-col-label.asset-built-label{color:var(--gold-2)}
+.asset-cat{font-size:14px;color:var(--muted);font-weight:500}
+.asset-val{font-size:17px;font-weight:600}
+.asset-today{color:var(--muted);opacity:.75}
+.asset-built{color:var(--gold-2)}
+.anti-hype{margin-top:32px;padding:32px 36px;background:rgba(0,0,0,.18);border:1px dashed var(--line-2);border-radius:14px}
+.anti-hype-eyebrow{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.18em;font-weight:700;margin-bottom:18px}
+.anti-hype-list{list-style:none;padding:0;margin:0 0 20px}
+.anti-hype-list li{padding:6px 0 6px 26px;position:relative;color:var(--muted);font-size:15px;line-height:1.6}
+.anti-hype-list li::before{content:'\00d7';position:absolute;left:0;top:2px;color:var(--red);font-size:20px;font-weight:700;line-height:1}
+.anti-hype p{font-size:15px;color:var(--text);margin:0;max-width:none;line-height:1.7}
+.anti-hype p strong{color:var(--gold-2)}
+.call-agenda{text-align:left;max-width:520px;margin:0 auto 32px;display:grid;gap:14px}
+.call-agenda-item{display:grid;grid-template-columns:32px 1fr;gap:16px;align-items:start}
+.call-agenda-num{font-family:monospace;color:var(--gold-2);font-weight:700;font-size:14px;padding-top:2px}
+.call-agenda-text{color:var(--text);font-size:15px;line-height:1.6}
+@media(max-width:768px){.contrast-grid{grid-template-columns:1fr}.moat-callout{padding:24px}.asset-table{padding:8px 20px}.asset-row{grid-template-columns:1fr;gap:6px;padding:14px 0}.asset-row.asset-header{display:none}.asset-cat{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold-2)}.anti-hype{padding:24px}}
+.floating-cta{position:fixed;bottom:24px;right:24px;padding:16px 28px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-2) 100%);color:#0a0805;text-decoration:none;border-radius:12px;font-weight:700;font-size:14px;box-shadow:0 12px 40px rgba(201,151,58,.4);z-index:1000;transition:.2s}
+.floating-cta:hover{transform:translateY(-2px)}
+@media(max-width:768px){.floating-cta{bottom:16px;right:16px;padding:14px 22px;font-size:13px}}
+.results-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:8px}
+.result-card{padding:32px 24px;background:linear-gradient(180deg,rgba(201,151,58,.08) 0%,var(--bg-2) 100%);border:1px solid var(--line-2);border-radius:14px;text-align:center}
+.result-stat{font-size:36px;font-weight:800;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-3) 50%,var(--gold-2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:monospace;letter-spacing:-.02em;margin-bottom:10px;line-height:1.05}
+.result-label{font-size:13px;color:var(--muted);line-height:1.5;letter-spacing:.02em}
+.proof-disclaimer{margin-top:24px;padding:16px 22px;border:1px dashed var(--line-2);border-radius:10px;font-size:13px;color:var(--muted);text-align:center;letter-spacing:.02em}
+.proof-disclaimer strong{color:var(--gold-2);text-transform:uppercase;letter-spacing:.12em;font-size:11px}
+@media(max-width:768px){.results-grid{grid-template-columns:1fr 1fr}.result-stat{font-size:28px}}
+.reveal{opacity:0;transform:translateY(30px);transition:.8s}
+.reveal.in{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+<nav>
+<div class="container nav-inner">
+<div class="logo">AG1 Consulting</div>
+<a href="https://calendly.com/ag-copy/call-with-andrei" class="nav-cta" target="_blank">Book A Call</a>
+</div>
+</nav>
+
+<section class="hero">
+<div class="container">
+<div class="eyebrow reveal">Built For Amanda Bucci</div>
+<h1 class="reveal">Built For <em>Amanda Bucci</em><br>AG1 Consulting</h1>
+<p class="reveal">481K+ Instagram. 8M+ podcast downloads. 280+ clients. Followed published with BenBella. The Path Mastermind running on application, Flourish & Conquer running 8-month with two coaches in the room. The brand is "where consciousness meets business" and the audience is locked in. The ladder above Codes of Content has unfilled tiers.</p>
+<div class="meta-grid reveal">
+<div class="meta-item"><div class="meta-label">Instagram</div><div class="meta-value">481K+</div></div>
+<div class="meta-item"><div class="meta-label">Podcast downloads</div><div class="meta-value">8M+</div></div>
+<div class="meta-item"><div class="meta-label">Past clients</div><div class="meta-value">280+</div></div>
+<div class="meta-item"><div class="meta-label">Cohort tier opportunity</div><div class="meta-value">$540K+/yr</div></div>
+</div>
+<div class="hero-cta-row reveal">
+<a href="https://andrei170.github.io/amanda-bucci-mastermind/" target="_blank" class="cta-primary" style="padding:18px 40px;font-size:16px;border-radius:12px;box-shadow:0 12px 40px rgba(201,151,58,.3)">See The Live Demo →</a>
+<a href="https://calendly.com/ag-copy/call-with-andrei" target="_blank" class="cta-outline">Book A Call</a>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container-narrow"><h2 class="reveal">Why This Page Exists</h2>
+<div class="prose reveal">
+<p>You've already done the hard part. Most operators in the women-entrepreneur coaching category don't have a brand that bridges consciousness and business, an audience the size of a mid-tier publisher's reach, a published book on a real imprint, and a 280-client roster. You do.</p>
+<p>The Content to Clients tripwire sits at $97 lifetime on amandabucci.com, direct checkout, no application. Codes of Content sits around $3,495. The Path Mastermind runs on Kajabi at $997/month Base or $2,000/month VIP, applications open. Flourish & Conquer Mastermind is the 8-month application-only tier with five 90-minute 1-on-1 calls, two retreats, and a co-coach (Elran) on the call. Bucci Radio runs at <strong>8M+ lifetime downloads</strong>. The IG @amandabucci sits at 481K. The YouTube channel at 210K. Followed shipped with BenBella and is on Amazon. Goss Magazine ran the cover feature. The brand is locked in: consciousness meets business, values-led, woman-coded, leadership-coach-to-CEOs.</p>
+<p>So this page is not a "here's how to scale a personal brand" pitch. You're past that.</p>
+<blockquote>"Where consciousness meets business."<span class="quote-attr">- amandabucci.com, your own positioning</span></blockquote>
+<p>That positioning is the moat. The pitch this page makes is that the ladder around Codes of Content has unfilled tiers, and three specific funnel leak points are observable from outside.</p>
+<p>This page is the version that lands when the brand is already built. After studying the public surfaces (amandabucci.com, the courses-programs page, the Content to Clients page, the Kajabi sub-domain at amanda-bucci.mykajabi.com hosting The Path and Flourish & Conquer, the IG bio, the Bucci Radio block), three specific leak points are visible from outside. None of them are foundation-level. All three are the kind of revenue lift that compounds inside a brand already running at 481K-IG and 8M-podcast scale.</p>
+<p>And here's the strategic timing. The women-entrepreneur coaching category is now contested by every newer voice rebranding "personal brand strategy" with the same surface aesthetic. The window for the operator who built the consciousness-meets-business positioning, 481K verified IG, 8M podcast downloads, and the BenBella book to capture the senior cohort tier above all of them is open right now. <strong>Operators with brand-stage credentials and a published book get to charge a different number than operators teaching the niche from inside it.</strong></p>
+<p>The build below is sized for that. Conservative numbers. Phased over four months. Built around the funnel you already run, not against it.</p>
+<div class="signature">- Andrei | AG1 Consulting</div>
+</div>
+</div>
+</section>
+
+<section style="background:linear-gradient(180deg,transparent 0%,rgba(201,151,58,.03) 50%,transparent 100%)">
+<div class="container">
+<div class="eyebrow reveal">The Leak Points</div>
+<h2 class="reveal">Three Places The Funnel Currently Underconverts</h2>
+<p class="section-sub reveal">All publicly observable. Nothing fabricated about backend systems we can't see.</p>
+
+<div class="gap-grid">
+<div class="gap-card reveal">
+<span class="gap-tag critical">Critical</span>
+<h3>No Video Bridge Anywhere In The Funnel</h3>
+<p>The homepage has no greeter video. The Content to Clients sales page is text-only. The Path Mastermind Kajabi page has no VSL. Flourish & Conquer Kajabi page has no VSL. For a brand built on <strong>8M+ podcast downloads</strong> (audio-trained audience), 481K IG (video-fluent), and 210K YouTube (your own published video presence), the absence of one homepage indoctrination video and one VSL above the Path or Flourish & Conquer applications is the cleanest leak. Operators in your category who do run pre-application video bridges (Marie Forleo's B-School registration video, Vanessa Lau's Supercharged welcome video, Jenna Kutcher's masterclass funnel) measurably out-convert text-only sales pages on cold IG and podcast traffic. Yours is missing across the entire ladder.</p>
+<div class="fix"><strong>The Lift</strong>A 6-10 minute homepage VSL filmed in your existing studio aesthetic plus a dedicated 8-12 minute Path / Flourish & Conquer indoctrination video. Consciousness-meets-business opening, the Authentic CEO thesis, three named past-client transformations, the ladder walk-through, the natural close into the application. Lift compounds against every podcast listener who searches the brand, every IG bio click, and every YouTube viewer who lands on amandabucci.com.</p></div>
+</div>
+
+<div class="gap-card reveal">
+<span class="gap-tag critical">Critical</span>
+<h3>No Named Tier Between Codes Of Content And The Opaque $86K-Value Flourish & Conquer</h3>
+<p>The current ladder jumps from a self-paced course at ~$3,495 (Codes of Content) to a $997-$2K/month group programme (The Path) and then into the 8-month, 1-on-1-hybrid Flourish & Conquer with a "$86,000 total value" headline and no public price. There is no clean senior-cohort tier sized for the woman operator who has cleared Codes of Content, run her brand to $250K-$1M, and wants a productised peer room she can name, price-anchor, and refer her network into. Vanessa Lau's Supercharged is the architectural comp ($100K+ creators only, application-gated, 12-month). Jenna Kutcher's mastermind is the price comp at roughly $20K/year. The slot is open inside your brand and the warmest list for it (Path alumni, Codes of Content buyers, Followed readers) currently has no named upgrade path.</p>
+<div class="fix"><strong>The Lift</strong>The Authentic CEO Mastermind. Quarterly intakes of 6-8 verified-revenue women operators at $20K-$25K per seat. Two-day in-person intake plus 90-day implementation cohort. Application-only with a $250K+ revenue gate and a values-alignment screen run by you and Elran. Sells warm off the Path and Codes of Content alumni base. Produces named case studies that compound back into Flourish & Conquer marketing and the next book.</div>
+</div>
+
+<div class="gap-card reveal">
+<span class="gap-tag high">High Impact</span>
+<h3>The Free Lead-Magnet Portfolio Is Fragmented Across Quiz, Masterclass, And Newsletter</h3>
+<p>The Entrepreneurial Archetype Quiz, the On Fire Brand free masterclass, and the newsletter all exist but are scattered across the homepage and the courses page. There is no single dedicated landing page (e.g., amandabucci.com/start or /quiz) optimised for one front-door action from cold IG, podcast bio, and YouTube CTA traffic. The IG bio link tree adds another fragmenting layer. For 481K IG plus 8M+ podcast downloads plus 210K YouTube, capturing email at the rate that volume merits requires one dedicated TOFU magnet page that all three platforms point to, not a courses-page menu. The operators who unify the front door (Marie Forleo's MarieTV opt-in, Vanessa Lau's Free Class landing, Jenna Kutcher's Pinterest-to-opt-in funnel) all run a single dedicated page off the bio link, not a competing tree of options.</p>
+<div class="fix"><strong>The Lift</strong>A dedicated amandabucci.com/start landing page with a single conversion goal: the Entrepreneurial Archetype Quiz, with the On Fire Brand masterclass cued up as the email-sequence reward. IG bio link, podcast show notes, and YouTube descriptions all rewire to that one page. Segmented email infrastructure layered behind it: quiz-result-tagged 8-email indoctrination flow into Codes of Content or The Path, behavioural trigger for Followed readers, re-engagement against unconverted opt-ins after 60 days. Captures the slice of 481K IG and 8M+ podcast listeners who would convert into email but currently land on a competing-link tree.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="eyebrow reveal">Market Context</div>
+<h2 class="reveal">Where Operators At Your Tier Are Already Pricing</h2>
+<p class="section-sub reveal">Four peers running flagship-to-mastermind ladders in the women-entrepreneur and personal-brand coaching category. The senior tier is established. None of them publicly run 481K+ IG, 8M+ podcast downloads, a BenBella book, and the consciousness-meets-business positioning together.</p>
+
+<div class="market-table">
+<div class="market-row reveal">
+<div>
+<div class="market-name">Vanessa Lau (Supercharged Mastermind)</div>
+<div class="market-price">12-month application-only · creators at $100K+ ARR</div>
+</div>
+<div class="market-note">Direct architectural comp: low-ticket course (the legacy BOSSGRAM Academy, retired Feb 2023) into a senior application-only mastermind for creators above $100K. Same audience: coaches, consultants, course creators scaling personal brands. Proves the application-gated senior tier model in your exact category. Vanessa runs at lower IG reach than you with stronger price anchoring on the senior tier.</div>
+</div>
+
+<div class="market-row reveal">
+<div>
+<div class="market-name">Jenna Kutcher (Goal Digger Mastermind)</div>
+<div class="market-price">~$20K/yr mastermind · application-based</div>
+</div>
+<div class="market-note">Direct price comp on the women-entrepreneur senior tier. Goal Digger Podcast at scale, multiple low and mid-ticket courses (Podcast Lab, Pinterest course), then a ~$20K/year mastermind sitting above. Useful price-anchor benchmark for what your senior cohort tier can sustainably charge. Her brand-stage credentials sit roughly comparable to yours; her productised senior tier is publicly named and priced where yours is opaque.</div>
+</div>
+
+<div class="market-row reveal">
+<div>
+<div class="market-name">Marie Forleo (B-School)</div>
+<div class="market-price">B-School ~$2,499 · no public mastermind tier above</div>
+</div>
+<div class="market-note">Architectural counter-example: a category-defining flagship (B-School) with no publicly visible senior tier above it. Marie's reach exceeds yours, but the ladder stops at B-School. The result is a ceiling on per-buyer LTV. Your ladder already has Flourish & Conquer above the mid-tier, but the named-cohort slot between Codes of Content and Flourish & Conquer remains the bigger lift.</div>
+</div>
+
+<div class="market-row reveal">
+<div>
+<div class="market-name">Alex Beadon (Together Mastermind)</div>
+<div class="market-price">Application-only · opaque pricing</div>
+</div>
+<div class="market-note">Closest peer on register: consciousness-meets-business adjacent, women-coded, mastermind-led ladder. Smaller audience than yours by an order of magnitude. Confirms the opaque-pricing-but-named-cohort model converts in this exact category. Your senior-tier ceiling is structurally above hers because of the audience, the book, and the podcast download volume.</div>
+</div>
+</div>
+
+<div class="market-callout reveal">
+Every name above runs a senior tier or named premium intake. $20K-$25K is achievable above Codes of Content's $3,495 anchor when the cohort is application-gated, capped at 6-8 women operators with verified $250K+ revenue, and includes two days in person plus 90-day implementation. None of them publicly own <strong>481K+ IG, 8M+ podcast downloads, a BenBella book, and the consciousness-meets-business positioning</strong>. The Authentic CEO Mastermind is not invented. It's the slot the market already prices, just unfilled by you.
+</div>
+
+<div class="moat-callout reveal">
+<div class="moat-eyebrow">Your Moat, In One Sentence</div>
+<p>The consciousness-meets-business operator. Not "personal branding," not "Instagram strategy." <strong>The leadership coach to CEOs who built a 481K IG, 8M-download podcast, and a BenBella-published book around the thesis that authenticity outperforms aesthetic, on a brand that bridges identity work, somatics, and revenue strategy without picking a side.</strong> Every newer voice rebranding "personal brand strategy" is running variations of the surface aesthetic without the substance. The senior tier above all of them is not for someone copying the niche. It's for the operator who built the counter-positioning.</p>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="eyebrow reveal">Asset Ownership</div>
+<h2 class="reveal">What Each Podcast-To-Quiz Visitor Actually Produces</h2>
+<p class="section-sub reveal">Same podcast traffic. Same IG audience. Different number of conversion events the asset triggers downstream once the ladder is built.</p>
+
+<div class="asset-table reveal">
+<div class="asset-row asset-header">
+<div></div>
+<div class="asset-col-label">Per visitor today</div>
+<div class="asset-col-label asset-built-label">Per visitor in this build</div>
+</div>
+<div class="asset-row">
+<div class="asset-cat">Email captured</div>
+<div class="asset-val asset-today">Yes (fragmented across quiz / masterclass / newsletter)</div>
+<div class="asset-val asset-built">Yes (single /start page, segmented by quiz result)</div>
+</div>
+<div class="asset-row">
+<div class="asset-cat">Pre-purchase video bridge</div>
+<div class="asset-val asset-today">None</div>
+<div class="asset-val asset-built">Homepage greeter VSL plus tier-specific indoctrination video</div>
+</div>
+<div class="asset-row">
+<div class="asset-cat">Mid-ticket upsell path</div>
+<div class="asset-val asset-today">Direct courses-page menu</div>
+<div class="asset-val asset-built">Indoctrination plus Codes of Content buy-in</div>
+</div>
+<div class="asset-row">
+<div class="asset-cat">Senior cohort path</div>
+<div class="asset-val asset-today">Opaque jump to Flourish & Conquer</div>
+<div class="asset-val asset-built">Authentic CEO Mastermind named, priced, application live</div>
+</div>
+<div class="asset-row">
+<div class="asset-cat">Post-Path continuity</div>
+<div class="asset-val asset-today">Renew Path or churn</div>
+<div class="asset-val asset-built">Cohort ascension or alumni community</div>
+</div>
+<div class="asset-row">
+<div class="asset-cat">After non-conversion</div>
+<div class="asset-val asset-today">Generic IG broadcast</div>
+<div class="asset-val asset-built">Score-banded nurture by archetype</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background:linear-gradient(180deg,transparent 0%,rgba(201,151,58,.03) 50%,transparent 100%)">
+<div class="container">
+<div class="eyebrow reveal">The System</div>
+<h2 class="reveal">Four Levers We'd Pull With You</h2>
+<p class="section-sub reveal">Optimisation and ascension, not introduction. Every lever plugs into infrastructure you already operate. Nothing here asks you to rebuild Codes of Content, rebrand the podcast, or move off Kajabi.</p>
+
+<div class="phase-block reveal">
+<div class="phase-num">Lever 01<span class="month">Month 1</span></div>
+<div class="phase-content">
+<h3>Unified Front Door + Homepage VSL + Segmented Nurture</h3>
+<p style="margin-bottom:14px">First month builds the three missing pieces of the front-end funnel: the dedicated /start landing page that unifies the Entrepreneurial Archetype Quiz with the On Fire Brand masterclass and the newsletter, the 6-10 minute homepage VSL on amandabucci.com, and the segmented email infrastructure behind both. All three compound off audiences and traffic you already produce, no new acquisition spend yet.</p>
+<ul>
+<li>Dedicated amandabucci.com/start landing page built: single conversion goal, the Archetype Quiz with the On Fire Brand masterclass cued in the email reward sequence, IG bio link rewired to it</li>
+<li>6-10 minute homepage VSL filmed and embedded above the fold: consciousness-meets-business opening, the Authentic CEO thesis, three named past-client transformations, the ladder walk-through, the close</li>
+<li>Segmented email infrastructure: quiz-result-tagged 8-email indoctrination flow into Codes of Content or The Path, behavioural trigger for Followed readers and Bucci Radio listeners, re-engagement flow against unconverted opt-ins at 60 days</li>
+<li>Cross-platform tracking layer: podcast → /start conversion rate, IG bio → email capture rate, /start → Codes of Content attach rate, all in one dashboard</li>
+<li>Score-banded nurture for opt-ins who don't buy in 30 days: 8-12 emails segmented by their archetype result, each with the right next-step tied to their stage</li>
+<li>A/B test instrumentation built in from day one so we measure the lift, not hope for it</li>
+</ul>
+<div class="rev-line"><strong>Outcome</strong>Two new revenue lines (email-captured Codes of Content buyers from /start plus VSL-converted course buyers from existing amandabucci.com traffic) layered onto the existing course funnel. Conservative incremental lift compounds from week four onward, scaling further as Levers 02-04 ship.</div>
+</div>
+</div>
+
+<div class="phase-block reveal">
+<div class="phase-num">Lever 02<span class="month">Month 2</span></div>
+<div class="phase-content">
+<h3>Senior Tier Launch (The Authentic CEO Mastermind)</h3>
+<p style="margin-bottom:14px">Lever 02 introduces the $20K-$25K Authentic CEO Mastermind, positioned as the named cohort tier between Codes of Content and Flourish & Conquer. Application-only, capped at 6-8 women operators per intake with verified $250K+ revenue, quarterly cadence. Sold first to Path alumni, Codes of Content buyers, and Followed readers who have cleared the curriculum and want a productised peer room. The first cohort lands the largest single revenue line in the build.</p>
+<ul>
+<li>Authentic CEO Mastermind positioning, sales page, and application flow built and live</li>
+<li>Application screening rubric calibrated to "Codes of Content graduate or Path alumna, $250K+ verified revenue, ready for senior-room peer access"</li>
+<li>90-day post-event implementation programme structured (bi-weekly group calls plus 1-on-1 strategic access with you and Elran)</li>
+<li>Outreach campaign to Path alumni and Codes of Content buyers who've cleared the curriculum and want a senior tier</li>
+<li>First cohort dates locked at a US or destination venue, location confirmed once the cohort fills, run-of-show handled by the build team</li>
+<li>Two-day in-person intake, AV, catering, breakouts, including a co-facilitated session with Elran</li>
+<li>Capstone deliverable each cohort member walks home with: a personal brand-leadership blueprint plus 90-day Authentic CEO operating plan</li>
+</ul>
+<div class="rev-line"><strong>Revenue Model</strong>6-8 seats per cohort @ $20-$25K · 4 cohorts/year · Conservative incremental: ~$540-$800K/yr. Sells warm off the Path alumni and Codes of Content buyer base.</div>
+</div>
+</div>
+
+<div class="phase-block reveal">
+<div class="phase-num">Lever 03<span class="month">Month 3</span></div>
+<div class="phase-content">
+<h3>Paid Acquisition Layer On Top Of Organic</h3>
+<p style="margin-bottom:14px">By Lever 03 the front-end converters are live (Lever 01) and the senior tier is producing case studies and revenue (Lever 02). Now the Lever 03 paid layer compounds against a funnel that converts measurably better than it did 90 days ago. Meta retargeting and podcast-host-read mid-rolls primary against your own audiences. LinkedIn for the Authentic CEO Mastermind tier specifically.</p>
+<ul>
+<li>Paid Meta retargeting against Bucci Radio listeners, IG follower base, and the existing email list (warmest possible audiences)</li>
+<li>Podcast network mid-rolls placed on adjacent women-entrepreneur shows where audience overlap is verified</li>
+<li>LinkedIn campaign for the Authentic CEO Mastermind tier (operator audience, not consumer)</li>
+<li>Bank of 20-30 static and video ads written in your voice, shot in your existing studio aesthetic</li>
+<li>Daily creative iteration, weekly performance review, monthly budget reallocation</li>
+<li>UTM and pipeline attribution layered into the dashboard from Lever 01</li>
+</ul>
+<div class="rev-line"><strong>Revenue Model</strong>Compounds Lever 01 lift. Conservative ROAS 3-5x on retargeting against podcast listener and Codes of Content buyer audiences. Spend scales with measured conversion, not hope.</div>
+</div>
+</div>
+
+<div class="phase-block reveal">
+<div class="phase-num">Lever 04<span class="month">Month 4+</span></div>
+<div class="phase-content">
+<h3>Retention + Ascension Loop</h3>
+<p style="margin-bottom:14px">Lever 04 closes the loop. The Path alumni community produces recurring revenue, referrals seed Authentic CEO Mastermind intake, and the retention layer feeds back into Path renewals and cohort applications. By month six the system runs on its own compound, with the build team in monitoring rather than build mode.</p>
+<ul>
+<li>Alumni community for Path graduates and Codes of Content buyers ($97-$197/mo) with monthly programming, peer rooms, and your access on a published cadence</li>
+<li>Referral and affiliate structure for past clients to bring in next-cohort applicants and Path renewals</li>
+<li>Repeat-buyer flow back into the Authentic CEO Mastermind for alumni who've outgrown The Path</li>
+<li>Quarterly "state of consciousness-meets-business" content drop to the alumni community, repurposed publicly afterwards on Bucci Radio</li>
+<li>Lifecycle email infrastructure across Codes of Content, Path, Authentic CEO, and Flourish & Conquer segments</li>
+</ul>
+<div class="rev-line"><strong>Revenue Model</strong>Recurring monthly community at scale plus repeat-buyer revenue. Ramps month four onward, becomes the durability layer underneath the cohort revenue.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="eyebrow reveal">Revenue Projection</div>
+<h2 class="reveal">What This Adds On Top Of What You Already Run</h2>
+<p class="section-sub reveal">Incremental year-one lift, layered on top of current Codes of Content, Path, and Flourish & Conquer revenue. None of these numbers cannibalise existing income lines.</p>
+
+<div class="rev-table reveal">
+<div class="rev-row">
+<div class="rev-stream"><strong>Lever 01: Unified front door + homepage VSL + segmented nurture</strong>Email-captured Codes of Content buyers from /start plus VSL-converted course buyers from existing amandabucci.com traffic</div>
+<div class="rev-amount">~$180,000+</div>
+</div>
+<div class="rev-row">
+<div class="rev-stream"><strong>Lever 02: Authentic CEO Mastermind</strong>4 cohorts/yr · 6 seats avg @ $22,500</div>
+<div class="rev-amount">$540,000</div>
+</div>
+<div class="rev-row">
+<div class="rev-stream"><strong>Levers 03 + 04: Paid Layer + Alumni Community</strong>Ramps month 4-6 onward</div>
+<div class="rev-amount">upside</div>
+</div>
+<div class="rev-total">
+<div class="rev-total-label">Year-One Floor (Incremental)</div>
+<div class="rev-total-amount">~$720K</div>
+</div>
+<div class="rev-caveat"><strong>How we got here</strong>Conservative math: a /start landing page captures email at meaningfully higher rates than a fragmented quiz / masterclass / newsletter set, and a 6-10 minute homepage VSL lifts cold-traffic course attach against the current text-only homepage. 6-seat first cohort sits at the lower end of the $20-$25K range. Real numbers calibrate against your actual funnel volume on the call.</div>
+</div>
+
+<div class="rev-note reveal">
+This is <strong>incremental on top of</strong> your existing Codes of Content, Path, and Flourish & Conquer revenue, not a replacement of either. Lever 01 compounds your current funnel through better front-end conversion. The Authentic CEO Mastermind is a tier you don't currently sell publicly. The paid layer and alumni community are durability layers that ramp into year two.
+</div>
+
+<div class="rev-table premium-table reveal">
+<div class="premium-eyebrow">Premium-Only Ceiling</div>
+<p style="color:var(--muted);font-size:15px;margin-bottom:20px;max-width:none">Same plan, dialled up. Higher Lever 01 conversion lift, premium-tier cohort pricing, paid layer running at scale by month six.</p>
+<div class="rev-row">
+<div class="rev-stream"><strong>Lever 01 (premium lift)</strong>VSL conversion rate at the upper end · /start email capture at scale · deeper Codes of Content attach rate</div>
+<div class="rev-amount">~$420,000+</div>
+</div>
+<div class="rev-row">
+<div class="rev-stream"><strong>Authentic CEO Mastermind (premium)</strong>4 cohorts/yr · 8 seats avg @ $25,000</div>
+<div class="rev-amount">$800,000</div>
+</div>
+<div class="rev-row">
+<div class="rev-stream"><strong>Alumni Community + Paid Layer (mature)</strong>Months 6-12 ramp</div>
+<div class="rev-amount">$220,000+</div>
+</div>
+<div class="rev-total">
+<div class="rev-total-label">Year-One Ceiling (Incremental)</div>
+<div class="rev-total-amount">~$1.4M</div>
+</div>
+<div class="rev-caveat"><strong>How we got here</strong>Premium math: stronger VSL lift (better script, sharper segmentation), 8-seat cohort at the top of the $25K range, alumni community at 1,000-1,500 paying members by month 12. Real numbers calibrate to your actual conversion baselines on the call.</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="eyebrow reveal">The Picture</div>
+<h2 class="reveal">Two Versions Of December 2026</h2>
+<p class="section-sub reveal">Same starting point. Same brand. Different operating system underneath.</p>
+
+<div class="contrast-grid">
+<div class="contrast-card current reveal">
+<div class="contrast-tag">If Nothing Changes</div>
+<h3>Q4 2026, Status Quo</h3>
+<ul>
+<li>Codes of Content still selling on a text-only sales page, no VSL</li>
+<li>Podcast → site traffic still bouncing without a video bridge</li>
+<li>Free quiz, masterclass, and newsletter still fragmented across the homepage</li>
+<li>No named tier between Codes of Content and Flourish & Conquer</li>
+<li>Path alumni still churning into "what's next" instead of ascending</li>
+<li>Newer voices in the women-entrepreneur category continuing to rebrand the surface aesthetic without your substance</li>
+</ul>
+</div>
+<div class="contrast-card future reveal">
+<div class="contrast-tag">If We Build This</div>
+<h3>Q4 2026, System Live</h3>
+<ul>
+<li>Homepage VSL lifting cold-traffic conversion measurably</li>
+<li>Dedicated /start landing page capturing email at scale from IG, podcast, YouTube</li>
+<li>Segmented nurture cycling Path alumni into the Authentic CEO Mastermind and prospects into Codes of Content</li>
+<li>Two Authentic CEO Mastermind cohorts already run, third sold</li>
+<li>Alumni community billing recurring revenue every month</li>
+<li>Year-one incremental in the $720K-$1.4M+ range, conservative</li>
+<li>The senior tier above every newer voice rebranding your category is yours, productised</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background:linear-gradient(180deg,transparent 0%,rgba(201,151,58,.03) 50%,transparent 100%)">
+<div class="container">
+<div class="eyebrow reveal">Who's Building This</div>
+<h2 class="reveal">Operator-Led, Agent-Powered</h2>
+<p class="section-sub reveal">Direct accountability through Andrei. Backed by the most current AI agent stack on the market and a UK production network. The build moves at agent-velocity, not agency-velocity.</p>
+
+<div class="proof-grid">
+<div class="proof-card reveal">
+<h3>Andrei Givero</h3>
+<div class="role">Founder · AG1 Consulting</div>
+<p>UK-based operator. Background is direct-response copy, paid media, and high-ticket coaching launches. Specialty contributions: VSL scripting and production, segmented email infrastructure, paid retargeting against warm audiences, senior-tier launch architecture for operators with established flagship programmes. Direct point of accountability through the build, the launch, and the first revenue cycle.</p>
+</div>
+<div class="proof-card reveal">
+<h3>The AG1 Stack</h3>
+<div class="role">10+ AI Agents · Production Network</div>
+<p>AG1 ships with the most current AI agent stack on the market: 10+ purpose-built agents pre-deployed across VSL drafting, ad creative iteration, segmented email sequencing, audience research, copy review, and dashboard monitoring. Plus a UK-based production, editing, and paid-media network for the work that needs human hands. What takes a hand-rolled agency a quarter takes the AG1 stack a month, with the same operator on every call.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background:linear-gradient(180deg,transparent 0%,rgba(201,151,58,.04) 50%,transparent 100%)">
+<div class="container">
+<div class="eyebrow reveal">Verified Client Results</div>
+<h2 class="reveal">Receipts, Not Headlines</h2>
+<p class="section-sub reveal">One client. Six months. Oct 2025 - Mar 2026. Numbers below pulled from Stripe and revenue-attribution dashboards. Walked through live on the call.</p>
+
+<div class="results-grid">
+<div class="result-card reveal"><div class="result-stat">$742K+</div><div class="result-label">Revenue generated, one client, 6 months</div></div>
+<div class="result-card reveal"><div class="result-stat">+101%</div><div class="result-label">Gross volume growth vs. prior period</div></div>
+<div class="result-card reveal"><div class="result-stat">+72%</div><div class="result-label">Total revenue growth vs. prior period</div></div>
+<div class="result-card reveal"><div class="result-stat">$306K</div><div class="result-label">Succeeded payments, single client window</div></div>
+</div>
+
+<div class="proof-disclaimer reveal"><strong>Note</strong> · Client identity withheld under NDA. Live screenshots and source dashboards walked through on the call.</div>
+</div>
+</section>
+
+<section>
+<div class="container-narrow">
+<div class="eyebrow reveal">The Offer</div>
+<h2 class="reveal">Here's What Working Together Looks Like</h2>
+<p class="section-sub reveal">Scope is fixed. Everything ships in the first 90 days. No add-ons sold separately, no surprise line items, no scope creep.</p>
+
+<div class="offer-block reveal">
+<h3>Scope</h3>
+<p class="scope-intro">Everything below is in. No retainer until the system produces. We come in for a 90-day build, hand you a launched optimisation layer, and walk you through how to run it without us if you'd rather take it in-house from there.</p>
+<ul class="scope-list">
+<li>Lever 01 front-end build: dedicated amandabucci.com/start landing page, 6-10 minute homepage VSL filmed and embedded, segmented nurture infrastructure tagged by Archetype Quiz result</li>
+<li>Lever 02 senior tier: Authentic CEO Mastermind built, sales page live, first cohort sold off Path and Codes of Content alumni outreach</li>
+<li>Lever 03 paid layer: Meta + podcast mid-rolls + LinkedIn, 20-30 ad creatives in your voice, daily iteration</li>
+<li>Lever 04 retention loop: alumni community structure, referral architecture, repeat-buyer flows</li>
+<li>Application screening rubric and operator-fit scoring for the Authentic CEO Mastermind ($250K+ verified revenue gate, values-alignment screen run by you and Elran)</li>
+<li>Two-day in-person cohort event production for the first intake (US or destination venue, AV, run-of-show)</li>
+<li>Conversion dashboard live from week one (cold-traffic conversion, /start opt-in rate, Codes of Content attach rate, cohort application rate, paid ROAS)</li>
+<li>VSL script written against your voice from the Bucci Radio archive, the Followed manuscript, and your own quotes before filming</li>
+<li>All copy and creative reviewed against your published consciousness-meets-business brand voice before publishing</li>
+<li>AG1's AI agent stack (10+ purpose-built agents) pre-deployed across the workflow: VSL drafting, ad iteration, email sequencing, audience research, copy review, dashboard monitoring</li>
+<li>Andrei on the calls through launch and the first full revenue cycle</li>
+</ul>
+<div class="price-note">Investment is set on the call once we agree the plan fits. No retainer until the system produces measurable lift.</div>
+</div>
+
+<div class="anti-hype reveal">
+<div class="anti-hype-eyebrow">What This Build Is Not</div>
+<ul class="anti-hype-list">
+<li>This is not a Codes of Content rebuild. The product works, we don't touch the curriculum.</li>
+<li>This is not a Bucci Radio overhaul. Your podcast cadence and voice stay where they are.</li>
+<li>This is not a "drop the consciousness-meets-business positioning" play. The positioning is the moat. We build around it.</li>
+<li>This is not a six-figure-per-month-overnight pitch. The numbers above are conservative and they take a year to compound.</li>
+</ul>
+<p>What this build does promise is <strong>a homepage VSL, a unified /start lead-magnet landing page, an Authentic CEO Mastermind tier sold first to your warmest alumni, and a system you own end-to-end after 90 days</strong>. That's the floor. The ceiling and the durability layer ramp from there.</p>
+</div>
+</div>
+</section>
+
+<section style="background:linear-gradient(180deg,transparent 0%,rgba(201,151,58,.03) 50%,transparent 100%)">
+<div class="container-narrow">
+<div class="eyebrow reveal">Questions</div>
+<h2 class="reveal">The Ones An Operator At Your Stage Asks</h2>
+<p class="section-sub reveal">Short, direct answers. The longer ones we cover on the call.</p>
+
+<div class="reveal">
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Why would I run this with an outside operator instead of in-house?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>Because the team you have is already running the business. Codes of Content is selling. Bucci Radio is shipping weekly. The Path is enrolling. Flourish & Conquer is fulfilling with you and Elran on the calls. Adding a 90-day VSL build, a unified front-door page, an Authentic CEO Mastermind launch, and a paid acquisition layer on top of an already-loaded team is how those projects either get postponed by a year or get launched at half the quality. Outside operator is faster, cleaner, and exits when production hits steady state. We hand the system to your team after the launch cycle, not before.</p></div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How much of my time does this need?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>One day to film the homepage VSL. One day to film the Authentic CEO Mastermind positioning. Calendar holds for cohort delivery in Lever 02 with Elran co-facilitating. The rest is build team work plus you reviewing the copy, creative, and pricing decisions before they ship. Most operators at your stage spend under 8 hours a month during the 90-day build, and under 2 hours a month after the system is in production.</p></div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Will the Authentic CEO Mastermind cannibalise Flourish & Conquer?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>No. The Authentic CEO Mastermind and Flourish & Conquer solve different problems. Flourish & Conquer is the 8-month, 1-on-1-hybrid programme with two coaches, two retreats, and Voxer access for women operators ready for that depth. The Authentic CEO Mastermind is a productised quarterly cohort tier sized for operators between Codes of Content and Flourish & Conquer, who want a senior peer room without committing to the 8-month investment yet. Different deliverable, different price, different buying motion. Most Authentic CEO applicants will be Path alumnae or Codes of Content buyers moving up the ladder, not net-new buyers choosing it over Flourish & Conquer. Where there's overlap, Authentic CEO is the explicit feeder tier into Flourish & Conquer.</p></div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How does this work alongside The Path Mastermind?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>The Path is monthly group support at $997-$2K/mo. The Authentic CEO Mastermind is a quarterly application-only cohort with a $250K+ revenue gate, two days in person, and 90-day implementation. Different format, different price, different deliverable. The Authentic CEO sits between Path ($997-$2K/mo) and Flourish & Conquer (8-month 1-on-1-hybrid) on the ladder, capturing the woman operator who's outgrown The Path's group format but isn't ready for the 8-month commitment of Flourish & Conquer. Where applicable, Authentic CEO graduates can elect into Flourish & Conquer afterwards, completing the ladder.</p></div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What if Codes of Content already covers some of what the Authentic CEO Mastermind would?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>There's overlap on some content (positioning, content systems, brand DNA), but the deliverable is different. Codes of Content is "we teach you the methodology." Authentic CEO is "you've already built to $250K+, now we operate at peer-room scale, audit your live business, and scale brand-leadership beyond the founder bottleneck." Most Authentic CEO attendees will have already passed through Codes of Content and outgrown the curriculum. The overlap is feature, not bug. Authentic CEO buys insider continuity for operators who don't want to start from scratch with another educator.</p></div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How quickly is there real revenue?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>Lever 01 homepage VSL: first measurable conversion lift in week 4-6 once the page ships. /start landing page email capture: measurable in week 2-3 once IG bio link rewires. Lever 02 first Authentic CEO cohort sells in month 2-3, runs in month 3-4. Lever 03 paid layer starts producing measurable ROAS by month 4. Lever 04 alumni community ramps from month 4 onward. Most of the year-one incremental lands in months 4-12, not month one.</p></div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What if the cohort doesn't fill?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>The cohort is sized at 6-8 seats first, sold to existing Path alumnae and Codes of Content buyers (the warmest list for this offer that exists). If the first intake under-fills (say, 4 confirmed instead of 6), we don't push it into a half-empty room. We pause, sharpen the positioning and the application screen, push the date by 30-45 days, and try again with the second wave of alumni outreach plus any external warm sources we can verify. Build doesn't continue billing while the cohort isn't running. If after a second attempt the audience isn't there at the modelled price, we restructure the tier or move the budget into Lever 03 paid acquisition.</p></div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What if I want to stop after a Lever?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>You can stop at any Lever. After Lever 01 you own the /start landing page, the homepage VSL, and the segmented nurture as standalone lifts on your existing funnel. After Lever 02 you own the Authentic CEO Mastermind sales page, application flow, 90-day curriculum, and the first cohort revenue. After Lever 03 you own the paid acquisition system. Each Lever stands on its own as a fully shipped asset in case the rest stops being interesting to you.</p></div>
+</div>
+
+<div class="faq-item">
+<div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Why AG1 and not a larger agency?<div class="faq-toggle"></div></div>
+<div class="faq-a"><p>Two reasons. First, the build is specific. Most agencies sell the same growth playbook to every client (more ads, more content, more funnels). The work here is precise: a homepage VSL, a unified /start lead-magnet, an Authentic CEO cohort tier launched off Path and Codes of Content alumni, a paid layer on top of an organic engine that already converts. Second, AG1 runs on the most current AI agent stack on the market: 10+ purpose-built agents pre-deployed across VSL drafting, ad creative iteration, segmented email sequencing, audience research, and copy review. The AG1 stack does in days what a 6-person hand-rolled agency does in weeks. You get the build velocity of a 10-person team with one direct point of accountability and no account-management layer between you and the work. If a larger agency is preferable after the call, that's a fair conversation. The plan above lands the same either way.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="cta-section reveal">
+<div class="eyebrow">Next Step</div>
+<h2>Twenty Minutes. Four Topics.<br>You Decide From There.</h2>
+<p style="margin-bottom:24px">Here's exactly what we cover on the call, in order.</p>
+<div class="call-agenda">
+<div class="call-agenda-item"><span class="call-agenda-num">01</span><span class="call-agenda-text">Which leak point we touch first, calibrated to your team's current roadmap and the Path / Flourish & Conquer cycle.</span></div>
+<div class="call-agenda-item"><span class="call-agenda-num">02</span><span class="call-agenda-text">Authentic CEO Mastermind sizing, pricing tier, and which slice of Path alumnae and Codes of Content buyers we'd target with the first intake outreach.</span></div>
+<div class="call-agenda-item"><span class="call-agenda-num">03</span><span class="call-agenda-text">Timing, kickoff date, and what your time commitment actually looks like over the 90-day build.</span></div>
+<div class="call-agenda-item"><span class="call-agenda-num">04</span><span class="call-agenda-text">What gets built, what stays in-house with your existing team, and what happens after the 90 days are up.</span></div>
+</div>
+<p style="margin-bottom:36px">The plan above is built around the funnel you already run. The numbers are conservative. The leak points are observable from outside. The only outstanding decision is whether the lift is worth a 20-minute conversation.</p>
+<a href="https://calendly.com/ag-copy/call-with-andrei" class="cta-primary" target="_blank">Book A Call</a>
+<div class="cta-sign">- Andrei | AG1 Consulting</div>
+</div>
+</div>
+</section>
+
+<footer class="footer">
+<div class="container">
+<p>Built by AG1 Consulting · This page was created exclusively for Amanda Bucci · April 2026</p>
+</div>
+</footer>
+
+<a href="https://calendly.com/ag-copy/call-with-andrei" target="_blank" class="floating-cta">Book A Call</a>
+
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(e=>obs.observe(e));
+</script>
+</body>
+</html>
