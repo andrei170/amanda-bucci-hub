@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funnel Blueprint Â· For Amanda Â· AG1</title>
+<meta name="description" content="Funnel Blueprint - built for Amanda Bucci by AG1 Consulting.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Funnel Blueprint Â· For Amanda">
+<meta property="og:description" content="Part of the cold first-touch package built for @amandabucci by AG1 Consulting.">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script defer data-domain="andrei170.github.io" src="https://plausible.io/js/script.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-back"><span class="arrow">&larr;</span> Back to Hub</a>
+    <span class="nav-title">For Amanda Â· AG1</span>
+  </div>
+</nav>
+
+<article class="doc">
+  <header class="doc-header">
+    <span class="doc-tag">Architecture</span>
+    <h1>Funnel Blueprint · Amanda Bucci</h1>
+  </header>
+
+  
+<p><strong>The full install map. Phases, tech stack, integration points, and the 7-day ship plan.</strong></p>
+<hr />
+<h2>Current State Funnel (Today)</h2>
+<pre><code>            +-----------+     +-----------+     +----------+
+  Cold ----&gt;| IG @481K  |     | YT @210K  |     | Podcast  |
+  Traffic   +-----+-----+     +-----+-----+     +----+-----+
+                  |                  |                |
+                  v                  v                v
+            +-----------------------------------------+
+            |             amandabucci.com             |
+            |       (fragmented courses-page wall)    |
+            +--------+----------+-------+------+------+
+                     |          |       |      |
+              Quiz   |  News    | Mastr | Vis  | Free
+              opt-in | opt-in   | class | Wrk  | book
+                     |          |       |      |
+              +------+----+ +---+----+ ...
+              | Kajabi    | | Kajabi |
+              | Courses   | | Path   | &lt;-- &quot;DM me to inquire&quot;
+              | (13+      | | Mast.  | &lt;-- &quot;DM me to inquire&quot;
+              | offers)   | | VIP    | &lt;-- &quot;DM me to inquire&quot;
+              +-----------+ +--------+
+</code></pre>
+<p>Four parallel opt-in tracks. 13+ offers across the surface. Inquiry routed through DM. No video bridge. No scorecard. No unified front door.</p>
+<h2>Target State Funnel (Post-Install)</h2>
+<pre><code>            +-----------+     +-----------+     +----------+
+  Cold ----&gt;| IG @481K  |     | YT @210K  |     | Podcast  |
+  Traffic   +-----+-----+     +-----+-----+     +----+-----+
+                  |                  |                |
+                  +--------+---------+----------------+
+                           v
+              +---------------------------+
+              | amandabucci.com/start     |
+              | Stage Of Your Brand quiz  |
+              | (12 Qs, 3 min, 0-100)     |
+              +-------+------+------+-----+
+                      |      |      |
+            Tier 1    | Tier 2/3   | Tier 4
+              |       |   |        |   |
+              v       v   v        v   v
+        +---------+ +-----+----+ +---------+
+        | Free    | | Codes /  | | Flour.  |
+        | Master  | | Comm.    | | &amp; Conq. |
+        | class   | | Course   | | disco.  |
+        +----+----+ +----+-----+ +----+----+
+             |           |             |
+       60-day re-quiz    v             v
+                    +---------+   (existing
+                    | Auth.   |   Elran call)
+                    | CEO     |
+                    | Mast.   |
+                    | landing |
+                    +----+----+
+                         |
+                  Typeform app (uTtFirS4)
+                         |
+                         v
+                  Working session
+                  with Amanda
+                  (calendared)
+                         |
+                         v
+                  Enrollment ($25K/$35K)
+                         |
+                         v
+                  6-month cohort
+                  graduates to F&amp;C
+</code></pre>
+<p>One front door. One scorecard. Four tier routes. Application-gated entry to the cohort. DM removed from the inquiry path.</p>
+<hr />
+<h2>Tech Stack (What Goes Where)</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Tool</th>
+<th>Status</th>
+<th>Andre's Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CMS / homepage</td>
+<td>Squarespace (current amandabucci.com)</td>
+<td>Live</td>
+<td>Add scorecard CTA above fold, embed homepage VSL</td>
+</tr>
+<tr>
+<td>Scorecard</td>
+<td>ScoreApp or Typeform Logic</td>
+<td>New</td>
+<td>Build + integrate</td>
+</tr>
+<tr>
+<td>Application form</td>
+<td>Typeform (uTtFirS4)</td>
+<td>New</td>
+<td>Build + integrate with Kajabi + Slack notify</td>
+</tr>
+<tr>
+<td>Course platform</td>
+<td>Kajabi (amanda-bucci.mykajabi.com)</td>
+<td>Live</td>
+<td>Add new cohort product, payment plans, drip schedule</td>
+</tr>
+<tr>
+<td>Payment</td>
+<td>Stripe (Kajabi-managed)</td>
+<td>Live</td>
+<td>Add $25K + $35K product, 2-pay split, ACH option</td>
+</tr>
+<tr>
+<td>Email</td>
+<td>Kajabi Email or ConvertKit (whichever Amanda's main list runs on)</td>
+<td>Live</td>
+<td>Segmentation tags, tier-routing automation</td>
+</tr>
+<tr>
+<td>Community</td>
+<td>Slack (cohort channel)</td>
+<td>New</td>
+<td>Create + onboarding flow</td>
+</tr>
+<tr>
+<td>Calls</td>
+<td>Zoom (already used for podcast / coaching)</td>
+<td>Live</td>
+<td>Cohort group calls + office hours</td>
+</tr>
+<tr>
+<td>Calendar</td>
+<td>Calendly (Amanda's existing booking link)</td>
+<td>Live</td>
+<td>Working-session bookings post-application</td>
+</tr>
+<tr>
+<td>Cohort VSL hosting</td>
+<td>Wistia or Vimeo Pro</td>
+<td>New</td>
+<td>Embed on landing-page.html</td>
+</tr>
+<tr>
+<td>Landing page</td>
+<td>Static HTML on GitHub Pages (<code>amanda-bucci-landing</code>) for sample; Kajabi for the live production version once Amanda approves</td>
+<td>Sample built</td>
+<td>AG1 builds; Amanda's team migrates copy into Kajabi or keeps the static page</td>
+</tr>
+<tr>
+<td>Hub (this package)</td>
+<td>Static HTML on GitHub Pages (<code>amanda-bucci-hub</code>)</td>
+<td>Built</td>
+<td>AG1 hosts; URL only</td>
+</tr>
+<tr>
+<td>Analytics</td>
+<td>Plausible (privacy-respecting, matches Amanda's brand register) on the AG1 hub; GA4 + Plausible on the production landing</td>
+<td>New</td>
+<td>Install both pixels</td>
+</tr>
+</tbody>
+</table>
+<h2>Integration Points</h2>
+<p>The points where the new layers touch the existing infrastructure. Each integration is small enough to ship in days, not weeks.</p>
+<ol>
+<li><strong>Scorecard -&gt; Kajabi list.</strong> Scorecard completion tags the email by tier (1/2/3/4). Tag triggers Kajabi automation that routes to the right next-step email.</li>
+<li><strong>Scorecard tier 3/4 -&gt; Authentic CEO landing.</strong> Direct redirect on quiz completion for Tier 3 (and Tier 4 if Flourish &amp; Conquer is at capacity).</li>
+<li><strong>Authentic CEO Typeform -&gt; Slack DM to Amanda + Elran.</strong> New application fires a Slack notification with the applicant's scorecard, business stage, and three working answers. Routes to a working-session booking if the application meets criteria.</li>
+<li><strong>Calendly working-session booking -&gt; Stripe checkout link.</strong> Post-session, accepted applicants receive a Stripe checkout link with the agreed payment plan inside 24 hours.</li>
+<li><strong>Stripe checkout success -&gt; Kajabi cohort onboarding.</strong> Successful payment fires a Kajabi sequence: welcome email + Slack invite + Day 1 prep doc + first call calendar link.</li>
+<li><strong>Cohort grad -&gt; Flourish &amp; Conquer pre-qualified.</strong> At month 6, cohort grads receive a Flourish &amp; Conquer invitation with the application-fee waived (graduate routing benefit).</li>
+<li><strong>Content to Clients 500 fix.</strong> Separate ticket - the page returns HTTP 500 on fetch as of 2026-05-16. Likely a Kajabi config issue or broken redirect. Days 1-3 of install include a Kajabi audit and the fix.</li>
+</ol>
+<hr />
+<h2>Phase Map · 7-Day Install (Phases 1-2) + Ongoing (Phases 3-4)</h2>
+<h3>Phase One · Days 1-3 · Core Funnel Install</h3>
+<ul>
+<li>Stage Of Your Brand scorecard built and live (ScoreApp or Typeform Logic), embedded on <code>amandabucci.com/start</code></li>
+<li>Authentic CEO Mastermind landing page deployed (sample on GitHub Pages, production on Kajabi or static once Amanda approves)</li>
+<li>Typeform application (uTtFirS4) live with tier-routing and Slack notification</li>
+<li>Stripe products created for $25K and $35K tiers with 2-pay split available</li>
+<li>Kajabi cohort product created with onboarding sequence drafted</li>
+<li>Content to Clients page 500 error diagnosed and fixed</li>
+<li>Brand colours locked to Amanda's palette (small Day-1 fix)</li>
+</ul>
+<h3>Phase Two · Days 4-7 · Video Bridge + Routing Layer</h3>
+<ul>
+<li>Homepage indoctrination VSL embedded (Day-1 placeholder uses an existing Amanda Bucci Show clip; custom 6-8 min films inside week one)</li>
+<li>Authentic CEO Mastermind landing VSL embedded (Day-1 placeholder; custom 8-12 min films inside week one)</li>
+<li>Content to Clients page VSL embedded (Day-1 placeholder; custom 5-7 min films inside week one)</li>
+<li>12-touch email automation segmented by scorecard tier (Tier 1/2/3/4 routes)</li>
+<li>7-touch cohort application nurture for Tier 3 applicants</li>
+<li>Bio-link router updated (Linktree / IG bio link points to <code>/start</code>, not the courses page)</li>
+<li>Plausible + GA4 installed on hub, landing, and homepage</li>
+</ul>
+<h3>Phase Three · Post-Install · Ongoing · Content Compound</h3>
+<ul>
+<li>Podcast guest-CTA stack re-routed across The Amanda Bucci Show, IG bio, YouTube descriptions to lead with <code>/start</code> scorecard, then the cohort landing, then Codes of Content, then free masterclass</li>
+<li>40-hook bank rolled into IG / YT short-form calendar pointing to scorecard</li>
+<li>Long-form plan - Authentic CEO module preview mini-series on YouTube once cohort 1 runs</li>
+<li>Cross-platform cadence locked across IG / YouTube / The Amanda Bucci Show / X</li>
+<li>Photoshoot + B-roll banking for cohort marketing + ad creative library</li>
+</ul>
+<h3>Phase Four · Post-Install · Ongoing · Paid Traffic</h3>
+<ul>
+<li>Meta pixel + GA4 + retargeting tags installed and firing</li>
+<li>Top-performing organic reels boosted on Meta + YouTube Shorts toward <code>/start</code> scorecard</li>
+<li>Retargeting campaigns for scorecard starters who didn't finish, and landing-page visitors who didn't apply</li>
+<li>Cold campaigns to lookalike audiences of cohort buyers once first 12 seats fill</li>
+<li>Lead-flow target: scaling toward 25+ Tier 3 applications per cohort cycle</li>
+</ul>
+<hr />
+<h2>Decisions That Need Amanda's Input On Kickoff Call</h2>
+<p>These are the open questions. Everything else is mapped.</p>
+<ol>
+<li><strong>Cohort name.</strong> "Authentic CEO Mastermind" is AG1's recommendation. Amanda may have a preferred name in keeping with her brand IP.</li>
+<li><strong>Tier pricing.</strong> $25K standard / $35K premium with 1-on-1 portfolio review is AG1's recommendation. Amanda may have benchmark data from the Flourish &amp; Conquer intake calls that adjusts the ratio.</li>
+<li><strong>Seat cap.</strong> 12 is AG1's recommendation. The Path runs larger; Flourish &amp; Conquer runs smaller. 12 is the senior-peer-room size that holds the live group call register without losing intimacy.</li>
+<li><strong>Co-coach Elran integration.</strong> AG1's recommendation is Elran runs the application intake calls (same as Flourish &amp; Conquer) and co-facilitates one monthly group call. Amanda may want Elran more or less integrated.</li>
+<li><strong>In-person Day.</strong> Premium tier includes one in-person Day-with-Amanda. Location TBD - LA, NY, or destination based on cohort geography.</li>
+<li><strong>Refund policy.</strong> AG1's recommendation: 14-day refund post-kickoff, no questions asked, matches Path policy.</li>
+</ol>
+<p>All six surface on the kickoff call. None of them block the Days 1-3 build.</p>
+
+  <footer class="doc-footer">
+    <a href="index.html" class="doc-footer-link">Back to Hub</a>
+    <div class="doc-meta">Prepared 2026-05-16 &middot; Built for @amandabucci</div>
+  </footer>
+</article>
+
+</body>
+</html>
